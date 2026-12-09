@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "test:karma": "karma start karma.conf.cjs --single-run",
+    "test:run": "npm run test:karma",
     "test:karma:watch": "karma start karma.conf.cjs",
     "test": "npm run test:karma"
   },
