@@ -22,7 +22,7 @@ export default defineConfig([
     rules: {
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
-      'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+      'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^(?:_|React$)' }],
     },
   },
   {
@@ -36,7 +36,16 @@ export default defineConfig([
     rules: {
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
-      'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+      'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^(?:_|React$)' }],
+    },
+  },
+  {
+    files: ['**/*.spec.{js,jsx}'],
+    languageOptions: {
+      globals: globals.jasmine,
+    },
+    rules: {
+      'no-unused-vars': 'off',
     },
   },
 ])

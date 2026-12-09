@@ -47,8 +47,8 @@ export function createProduct(data) { const list = getProducts(); const category
 export function updateProduct(id, data) { const list = getProducts().map((item) => Number(item.id) === Number(id) ? { ...item, ...data, categoria: getCategoryById(data.categoriaId) || item.categoria, id: item.id } : item); write(KEYS.products, list); return list.find((item) => Number(item.id) === Number(id)) }
 export function deleteProduct(id) { return write(KEYS.products, getProducts().filter((item) => Number(item.id) !== Number(id))) }
 function getStoredUsers() { return read(KEYS.users, initialUsers) }
-export function getUsers() { return getStoredUsers().map(({ password, ...user }) => user) }
-export function getUserById(id) { const { password, ...user } = getStoredUsers().find((item) => Number(item.id) === Number(id)) || {}; return user.id ? user : null }
+export function getUsers() { return getStoredUsers().map(({ password: _password, ...user }) => user) }
+export function getUserById(id) { const { password: _password, ...user } = getStoredUsers().find((item) => Number(item.id) === Number(id)) || {}; return user.id ? user : null }
 export function createUser(data) { const list = getStoredUsers(); const user = { ...data, id: nextId(list) }; write(KEYS.users, [...list, user]); return getUserById(user.id) }
 export function updateUser(id, data) { const list = getStoredUsers().map((item) => Number(item.id) === Number(id) ? { ...item, ...data, id: item.id, password: data.password || item.password } : item); write(KEYS.users, list); return getUserById(id) }
 export function deleteUser(id) { return write(KEYS.users, getStoredUsers().filter((item) => Number(item.id) !== Number(id))) }
@@ -56,7 +56,7 @@ export function mockLogin({ correo, username, password }) {
   const email = correo || username
   const user = getStoredUsers().find((item) => item.correo.toLowerCase() === String(email).toLowerCase() && item.password === password)
   if (!user) throw new Error('Correo o contraseña incorrectos.')
-  const { password: ignored, ...safeUser } = user
+  const { password: _ignored, ...safeUser } = user
   return { token: `mock-${user.id}-${Date.now()}`, user: { ...safeUser, nombreCompleto: `${user.nombre} ${user.apellidos}` } }
 }
 export function mockRegister(data) {
