@@ -1,0 +1,11 @@
+import { useState } from 'react'
+import PageHeader from '../components/PageHeader.jsx'
+import Field from '../components/Field.jsx'
+import { hasErrors, validateContact } from '../utils/validators.js'
+import { ErrorNotice, SuccessNotice } from '../components/Notice.jsx'
+export default function Contact() {
+  const [values, setValues] = useState({ nombre: '', correo: '', comentario: '' }); const [errors, setErrors] = useState({}); const [sent, setSent] = useState(false)
+  function change(event) { const next = { ...values, [event.target.name]: event.target.value }; setValues(next); setErrors(validateContact(next)); setSent(false) }
+  function submit(event) { event.preventDefault(); const next = validateContact(values); setErrors(next); if (!hasErrors(next)) setSent(true) }
+  return <><PageHeader eyebrow="HABLEMOS / CONTACTO" title="Estamos al otro lado." description="Consultas sobre productos, pedidos o colaboraciones. Escríbenos y te responderemos." /><section className="container contact-layout"><div className="contact-aside"><div className="contact-logo">L<span>UP</span></div><p className="eyebrow">LEVEL-UP GAMER / CHILE</p><h2>Una pregunta<br />abre otra partida.</h2><p>Completa el formulario para dejar tu consulta. Este formulario registra el mensaje en esta demostración.</p></div><form className="editorial-form" onSubmit={submit} noValidate><Field label="Nombre" name="nombre" value={values.nombre} onChange={change} onBlur={() => setErrors(validateContact(values))} error={errors.nombre} autoComplete="name" maxLength={100} /><Field label="Correo electrónico" name="correo" type="email" value={values.correo} onChange={change} onBlur={() => setErrors(validateContact(values))} error={errors.correo} autoComplete="email" maxLength={100} /><Field as="textarea" label="Comentario" name="comentario" value={values.comentario} onChange={change} onBlur={() => setErrors(validateContact(values))} error={errors.comentario} rows={5} maxLength={500} hint={`${values.comentario.length}/500 caracteres`} /><ErrorNotice error={Object.values(errors).find(Boolean)} /><SuccessNotice>{sent ? 'Tu mensaje quedó registrado en esta demostración.' : ''}</SuccessNotice><button className="button" type="submit">Enviar consulta ↗</button></form></section></>
+}
